@@ -1,28 +1,36 @@
-<?php
+    <?php
 
-use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\PerjalananController;
-use App\Http\Controllers\Admin\AdminController;
-use App\Http\Controllers\Admin\AdminPerjalananController;
-use Illuminate\Support\Facades\Route;
+    use App\Http\Controllers\DashboardController;
+    use App\Http\Controllers\PerjalananController;
+    use App\Http\Controllers\Admin\AdminController;
+    use App\Http\Controllers\Admin\AdminPerjalananController;
+    use App\Http\Controllers\Admin\AdminUserController;
+    use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+    Route::get('/', function () {
+        return view('welcome');
+    });
 
-// Route untuk dashboard
-Route::get('/dashboard', [DashboardController::class, 'index'])
-    ->middleware(['auth', 'verified'])
-    ->name('dashboard');
+    // Route untuk dashboard user biasa
+    Route::get('/dashboard', [DashboardController::class, 'index'])
+        ->middleware(['auth', 'verified'])
+        ->name('dashboard');
 
-// Route untuk catatan perjalanan
-Route::resource('perjalanan', PerjalananController::class)
-    ->middleware(['auth', 'verified']);
+    // Route untuk catatan perjalanan (user biasa)
+    Route::resource('perjalanan', PerjalananController::class)
+        ->middleware(['auth', 'verified']);
 
-// Tambahkan ini di atas 'require __DIR__.'/auth.php';'
-Route::middleware(['auth', 'admin'])->group(function () {
-    Route::get('/admin/dashboard', [AdminController::class, 'index'])->name('admin.dashboard');
-});
+    // Route untuk admin
+    Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+        // Dashboard admin
+        Route::get('/dashboard', [AdminController::class, 'index'])->name('dashboard');
 
-// BARIS INI WAJIB ADA untuk memuat rute profil dan otentikasi lainnya
-require __DIR__.'/auth.php';
+        // Kelola User
+        Route::resource('users', AdminUserController::class);
+
+        // Kelola Catatan Perjalanan (khusus admin)
+        Route::resource('perjalanan', AdminPerjalananController::class);
+    });
+
+    // BARIS INI WAJIB ADA untuk memuat rute profil dan otentikasi lainnya
+    require __DIR__.'/auth.php';

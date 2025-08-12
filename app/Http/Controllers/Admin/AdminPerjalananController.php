@@ -3,6 +3,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Perjalanan;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class AdminPerjalananController extends Controller
@@ -11,10 +12,11 @@ class AdminPerjalananController extends Controller
      * Menampilkan daftar semua catatan perjalanan dari semua user.
      */
     public function index()
-    {
-        $perjalanan = Perjalanan::with('user')->latest()->get();
-        return view('admin.perjalanan.index', compact('perjalanan'));
-    }
+{
+    $perjalanan = Perjalanan::with('user')->latest()->get();
+    $users = User::all();
+    return view('admin.perjalanan.index', compact('perjalanan', 'users'));
+}
     
     /**
      * Menampilkan form untuk mengedit catatan perjalanan tertentu (oleh admin).

@@ -12,9 +12,13 @@ class AdminUserController extends Controller
      */
     public function index()
     {
-        $users = User::latest()->get();
+        // Ambil semua user
+        $users = User::orderBy('created_at', 'desc')->get();
+
+        // Kirim ke view
         return view('admin.users.index', compact('users'));
     }
+
 
     /**
      * Menampilkan form untuk mengedit data pengguna (oleh admin).
