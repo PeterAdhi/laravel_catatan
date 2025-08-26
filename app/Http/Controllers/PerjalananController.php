@@ -9,7 +9,7 @@ class PerjalananController extends Controller
 {
     public function index()
     {
-        $perjalanan = Auth::user()->perjalanan()->latest()->get();
+        $perjalanan = Auth::user()->perjalanan()->latest()->paginate(6);
         return view('perjalanan.index', compact('perjalanan'));
     }
 
@@ -34,17 +34,19 @@ class PerjalananController extends Controller
 
     public function edit(Perjalanan $perjalanan)
     {
-        // Pastikan hanya pemilik yang bisa mengedit
-        if (Auth::id() !== $perjalanan->user_id) {
-            abort(403);
+        // Hanya admin yang boleh edit
+        if (Auth::user()->role !== 'admin') {
+            abort(403, 'Anda tidak memiliki izin untuk mengedit catatan ini.');
         }
+
         return view('perjalanan.edit', compact('perjalanan'));
     }
 
     public function update(Request $request, Perjalanan $perjalanan)
     {
-        if (Auth::id() !== $perjalanan->user_id) {
-            abort(403);
+        // Hanya admin yang boleh update
+        if (Auth::user()->role !== 'admin') {
+            abort(403, 'Anda tidak memiliki izin untuk memperbarui catatan ini.');
         }
 
         $validated = $request->validate([
@@ -61,10 +63,11 @@ class PerjalananController extends Controller
 
     public function destroy(Perjalanan $perjalanan)
     {
-        if (Auth::id() !== $perjalanan->user_id) {
-            abort(403);
+        // Hanya admin yang boleh hapus
+        if (Auth::user()->role !== 'admin') {
+            abort(403, 'Anda tidak memiliki izin untuk menghapus catatan ini.');
         }
-        
+
         $perjalanan->delete();
         return redirect()->route('perjalanan.index')->with('success', 'Catatan perjalanan berhasil dihapus.');
     }

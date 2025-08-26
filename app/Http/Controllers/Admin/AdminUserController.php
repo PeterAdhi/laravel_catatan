@@ -13,7 +13,7 @@ class AdminUserController extends Controller
     public function index()
     {
         // Ambil semua user
-        $users = User::orderBy('created_at', 'desc')->get();
+        $users = User::orderBy('created_at', 'desc')->paginate(10);
 
         // Kirim ke view
         return view('admin.users.index', compact('users'));

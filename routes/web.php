@@ -30,6 +30,11 @@
 
         // Kelola Catatan Perjalanan (khusus admin)
         Route::resource('perjalanan', AdminPerjalananController::class);
+
+        // Export PDF (khusus admin)
+        Route::get('/perjalanan/export/pdf', [AdminPerjalananController::class, 'exportPdf'])
+        ->name('perjalanan.export.pdf');
+
     });
 
     // BARIS INI WAJIB ADA untuk memuat rute profil dan otentikasi lainnya

@@ -1,36 +1,15 @@
-{{-- resources/views/admin/users/index.blade.php --}}
 <x-app-layout>
-    <x-slot name="header">
-        <!-- Custom Header dengan Style Modern -->
-        <div class="relative overflow-hidden bg-slate-900">
-            <!-- Background Elements -->
-            <div class="absolute inset-0 overflow-hidden pointer-events-none">
-                <div class="absolute top-0 right-0 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-xl opacity-10"></div>
-                <div class="absolute bottom-0 left-0 w-80 h-80 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl opacity-10"></div>
-                <div class="absolute inset-0" style="background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px); background-size: 50px 50px;"></div>
-            </div>
-            
-            <div class="relative z-10 py-8">
-                <h2 class="text-4xl font-black text-center">
-                    <span class="text-gradient bg-gradient-to-r from-blue-400 via-purple-500 to-pink-400 bg-clip-text text-transparent">
-                        Kelola Pengguna
-                    </span>
-                </h2>
-                <p class="text-center text-gray-400 mt-2 text-lg">Manajemen pengguna sistem</p>
-            </div>
-        </div>
-    </x-slot>
-
     <!-- Custom Styles -->
     <style>
         .glass-effect {
             backdrop-filter: blur(20px);
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(59, 130, 246, 0.1);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
         }
         
         .text-gradient {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -51,210 +30,200 @@
         
         .hover-lift:hover {
             transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
         }
 
         .table-glass {
             backdrop-filter: blur(15px);
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(59, 130, 246, 0.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
         }
 
         .admin-badge {
-            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(147, 51, 234, 0.2));
-            border: 1px solid rgba(59, 130, 246, 0.3);
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(147, 51, 234, 0.1));
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            color: #3b82f6;
         }
 
         .user-badge {
-            background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(59, 130, 246, 0.2));
-            border: 1px solid rgba(34, 197, 94, 0.3);
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), rgba(59, 130, 246, 0.1));
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            color: #22c55e;
         }
     </style>
 
-    <div class="min-h-screen bg-slate-900 text-white">
+    <div class="min-h-screen bg-gray-50 text-gray-900">
         <!-- Background Elements -->
         <div class="fixed inset-0 overflow-hidden pointer-events-none">
-            <div class="absolute top-20 left-10 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 float-animation"></div>
-            <div class="absolute top-40 right-20 w-96 h-96 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 float-animation" style="animation-delay: -2s"></div>
-            <div class="absolute bottom-20 left-20 w-80 h-80 bg-pink-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 float-animation" style="animation-delay: -1s"></div>
-            <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 opacity-50"></div>
-            <div class="absolute inset-0" style="background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px); background-size: 50px 50px;"></div>
+            <div class="absolute top-20 left-10 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-xl opacity-10 float-animation"></div>
+            <div class="absolute top-40 right-20 w-96 h-96 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl opacity-10 float-animation" style="animation-delay: -2s"></div>
+            <div class="absolute bottom-20 left-20 w-80 h-80 bg-pink-500 rounded-full mix-blend-multiply filter blur-xl opacity-10 float-animation" style="animation-delay: -1s"></div>
+<div class="absolute inset-0 bg-white"></div>
+            <div class="absolute inset-0" style="background-image: radial-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px); background-size: 50px 50px;"></div>
         </div>
 
         <div class="relative z-10 py-12">
             <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
                 <!-- Breadcrumb Navigation -->
-                <div class="flex items-center space-x-2 text-sm text-gray-400 mb-8">
-                    <a href="{{ route('dashboard') }}" class="hover:text-white transition-colors">Dashboard</a>
+                <div class="flex items-center space-x-2 text-sm text-gray-500 mb-8">
+                    <a href="{{ route('dashboard') }}" class="hover:text-blue-600 transition-colors">Dashboard</a>
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
                     </svg>
-                    <span class="text-white">Kelola Pengguna</span>
+                    <span class="text-gray-900 font-medium">Kelola Pengguna</span>
                 </div>
 
                 <!-- Stats Header -->
                 <div class="glass-effect rounded-2xl p-6 mb-8">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center space-x-4">
-                            <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-purple-500 rounded-xl flex items-center justify-center">
+                            <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center text-white shadow-lg">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
                                 </svg>
                             </div>
                             <div>
-                                <h3 class="text-2xl font-bold text-white">Daftar Pengguna</h3>
+                                <h3 class="text-2xl font-bold text-gray-900">Daftar Pengguna</h3>
                             </div>
                         </div>
-                        <div class="flex items-center space-x-2 glass-effect rounded-full px-4 py-2">
-                            <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
-                            <span class="text-sm font-medium text-gray-300">Live Data</span>
+                        <div class="flex items-center space-x-2 bg-white border border-green-200 rounded-full px-4 py-2 shadow-sm">
+                            <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                            <span class="text-sm font-medium text-gray-700">Live Data</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Table Container -->
-                <div class="glass-effect rounded-2xl p-8 hover-lift">
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-sm text-left">
-                            <thead>
-                                <tr class="border-b border-slate-700/50">
-                                    <th class="px-6 py-4 text-gray-300 font-semibold">
-                                        <div class="flex items-center space-x-2">
-                                            <div class="w-2 h-2 bg-blue-400 rounded-full"></div>
-                                            <span>No</span>
-                                        </div>
-                                    </th>
-                                    <th class="px-6 py-4 text-gray-300 font-semibold">
-                                        <div class="flex items-center space-x-2">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
-                                            </svg>
-                                            <span>Nama</span>
-                                        </div>
-                                    </th>
-                                    <th class="px-6 py-4 text-gray-300 font-semibold">
-                                        <div class="flex items-center space-x-2">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"></path>
-                                            </svg>
-                                            <span>Email</span>
-                                        </div>
-                                    </th>
-                                    <th class="px-6 py-4 text-gray-300 font-semibold">
-                                        <div class="flex items-center space-x-2">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                                            </svg>
-                                            <span>Role</span>
-                                        </div>
-                                    </th>
-                                    <th class="px-6 py-4 text-gray-300 font-semibold">
-                                        <div class="flex items-center space-x-2">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                                            </svg>
-                                            <span>Tanggal Registrasi</span>
-                                        </div>
-                                    </th>
-                                    <th class="px-6 py-4 text-gray-300 font-semibold text-center">
-                                        <div class="flex items-center justify-center space-x-2">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                                            </svg>
-                                            <span>Aksi</span>
-                                        </div>
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-slate-700/30">
-                                @forelse ($users as $index => $user)
-                                    <tr class="group hover:bg-slate-800/30 transition-all duration-300">
-                                        <td class="px-6 py-4 text-gray-300 font-medium">
-                                            <div class="w-8 h-8 bg-gradient-to-br from-gray-600 to-gray-700 rounded-lg flex items-center justify-center text-sm font-bold">
-                                                {{ $users instanceof \Illuminate\Pagination\LengthAwarePaginator ? $users->firstItem() + $index : $index + 1 }}
-                                            </div>
-                                        </td>
-                                        <td class="px-6 py-4">
-                                            <div class="flex items-center space-x-3">
-                                                <div class="w-10 h-10 bg-gradient-to-br from-blue-400 to-purple-500 rounded-lg flex items-center justify-center text-white font-bold text-sm">
-                                                    {{ strtoupper(substr($user->name, 0, 2)) }}
-                                                </div>
-                                                <div>
-                                                    <div class="text-white font-semibold">{{ $user->name }}</div>
-                                                    <div class="text-gray-400 text-xs">ID: {{ $user->id }}</div>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td class="px-6 py-4 text-gray-300">{{ $user->email }}</td>
-                                        <td class="px-6 py-4">
-                                            <span class="px-3 py-1 text-xs rounded-full font-medium {{ $user->role === 'admin' ? 'admin-badge text-blue-200' : 'user-badge text-green-200' }}">
-                                                {{ ucfirst($user->role) }}
-                                            </span>
-                                        </td>
-                                        <td class="px-6 py-4 text-gray-300">
+                @if($users->count() > 0)
+                    <!-- Table Container -->
+                    <div class="glass-effect rounded-2xl p-8 hover-lift">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-left">
+                                <thead>
+                                    <tr class="border-b border-gray-200">
+                                        <th class="px-6 py-4 text-gray-600 font-semibold">
                                             <div class="flex items-center space-x-2">
-                                                <div class="w-2 h-2 bg-green-400 rounded-full"></div>
-                                                <span>{{ $user->created_at->format('d M Y') }}</span>
+                                                <div class="w-2 h-2 bg-blue-500 rounded-full"></div>
+                                                <span>No</span>
                                             </div>
-                                        </td>
-                                        <td class="px-6 py-4">
-                                            <div class="flex justify-center gap-3">
-                                                <a href="{{ route('admin.users.edit', $user->id) }}" 
-                                                   class="group/btn relative px-4 py-2 bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg font-medium text-white text-sm shadow-lg hover:shadow-blue-500/25 transition-all duration-300 transform hover:scale-105">
-                                                    <span class="relative z-10 flex items-center space-x-1">
-                                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
-                                                        </svg>
-                                                        <span>Edit</span>
-                                                    </span>
-                                                    <div class="absolute inset-0 bg-gradient-to-r from-blue-600 to-blue-700 rounded-lg blur opacity-0 group-hover/btn:opacity-50 transition-opacity duration-300"></div>
-                                                </a>
-                                                <form action="{{ route('admin.users.destroy', $user->id) }}" method="POST" 
-                                                      onsubmit="return confirm('Yakin ingin menghapus user ini?')">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit" 
-                                                            class="group/btn relative px-4 py-2 bg-gradient-to-r from-red-500 to-red-600 rounded-lg font-medium text-white text-sm shadow-lg hover:shadow-red-500/25 transition-all duration-300 transform hover:scale-105">
+                                        </th>
+                                        <th class="px-6 py-4 text-gray-600 font-semibold">
+                                            <div class="flex items-center space-x-2">
+                                                <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                                </svg>
+                                                <span>Nama</span>
+                                            </div>
+                                        </th>
+                                        <th class="px-6 py-4 text-gray-600 font-semibold">
+                                            <div class="flex items-center space-x-2">
+                                                <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"></path>
+                                                </svg>
+                                                <span>Email</span>
+                                            </div>
+                                        </th>
+                                        <th class="px-6 py-4 text-gray-600 font-semibold">
+                                            <div class="flex items-center space-x-2">
+                                                <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                                                </svg>
+                                                <span>Role</span>
+                                            </div>
+                                        </th>
+                                        <th class="px-6 py-4 text-gray-600 font-semibold">
+                                            <div class="flex items-center space-x-2">
+                                                <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                                </svg>
+                                                <span>Tanggal Registrasi</span>
+                                            </div>
+                                        </th>
+                                        <th class="px-6 py-4 text-gray-600 font-semibold text-center">
+                                            <div class="flex items-center justify-center space-x-2">
+                                                <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                                </svg>
+                                                <span>Aksi</span>
+                                            </div>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-100">
+                                    @foreach ($users as $index => $user)
+                                        <tr class="group hover:bg-blue-50 transition-all duration-300">
+                                            <td class="px-6 py-4 text-gray-700 font-medium">
+                                                <div class="w-8 h-8 bg-gradient-to-br from-gray-100 to-gray-200 border border-gray-300 rounded-lg flex items-center justify-center text-sm font-bold text-gray-600">
+                                                    {{ $users instanceof \Illuminate\Pagination\LengthAwarePaginator ? $users->firstItem() + $index : $index + 1 }}
+                                                </div>
+                                            </td>
+                                            <td class="px-6 py-4">
+                                                <div class="flex items-center space-x-3">
+                                                    <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center text-white font-bold text-sm shadow-md">
+                                                        {{ strtoupper(substr($user->name, 0, 2)) }}
+                                                    </div>
+                                                    <div>
+                                                        <div class="text-gray-900 font-semibold">{{ $user->name }}</div>
+                                                        <div class="text-gray-500 text-xs">ID: {{ $user->id }}</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="px-6 py-4 text-gray-700">{{ $user->email }}</td>
+                                            <td class="px-6 py-4">
+                                                <span class="px-3 py-1 text-xs rounded-full font-medium {{ $user->role === 'admin' ? 'admin-badge' : 'user-badge' }}">
+                                                    {{ ucfirst($user->role) }}
+                                                </span>
+                                            </td>
+                                            <td class="px-6 py-4 text-gray-700">
+                                                <div class="flex items-center space-x-2">
+                                                    <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                                                    <span>{{ $user->created_at->format('d M Y') }}</span>
+                                                </div>
+                                            </td>
+                                            <td class="px-6 py-4">
+                                                <div class="flex justify-center gap-3">
+                                                    <a href="{{ route('admin.users.edit', $user->id) }}" 
+                                                       class="group/btn relative px-4 py-2 bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg font-medium text-white text-sm shadow-lg hover:shadow-blue-500/25 transition-all duration-300 transform hover:scale-105">
                                                         <span class="relative z-10 flex items-center space-x-1">
                                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
                                                             </svg>
-                                                            <span>Hapus</span>
+                                                            <span>Edit</span>
                                                         </span>
-                                                        <div class="absolute inset-0 bg-gradient-to-r from-red-600 to-red-700 rounded-lg blur opacity-0 group-hover/btn:opacity-50 transition-opacity duration-300"></div>
-                                                    </button>
-                                                </form>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                @empty
-                                    <tr>
-                                        <td colspan="6" class="text-center py-16">
-                                            <div class="flex flex-col items-center space-y-4">
-                                                <div class="w-24 h-24 bg-gradient-to-br from-gray-600 to-gray-700 rounded-full flex items-center justify-center">
-                                                    <svg class="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
-                                                    </svg>
+                                                        <div class="absolute inset-0 bg-gradient-to-r from-blue-600 to-blue-700 rounded-lg blur opacity-0 group-hover/btn:opacity-50 transition-opacity duration-300"></div>
+                                                    </a>
+                                                    <form action="{{ route('admin.users.destroy', $user->id) }}" method="POST" 
+                                                          onsubmit="return confirm('Yakin ingin menghapus user ini?')">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="submit" 
+                                                                class="group/btn relative px-4 py-2 bg-gradient-to-r from-red-500 to-red-600 rounded-lg font-medium text-white text-sm shadow-lg hover:shadow-red-500/25 transition-all duration-300 transform hover:scale-105">
+                                                            <span class="relative z-10 flex items-center space-x-1">
+                                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                                                </svg>
+                                                                <span>Hapus</span>
+                                                            </span>
+                                                            <div class="absolute inset-0 bg-gradient-to-r from-red-600 to-red-700 rounded-lg blur opacity-0 group-hover/btn:opacity-50 transition-opacity duration-300"></div>
+                                                        </button>
+                                                    </form>
                                                 </div>
-                                                <div>
-                                                    <h4 class="text-xl font-bold text-gray-300 mb-2">Belum Ada Pengguna</h4>
-                                                    <p class="text-gray-400 text-sm">Belum ada pengguna terdaftar dalam sistem.</p>
-                                                </div>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                @endforelse
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <!-- Pagination -->
-                    @if(method_exists($users, 'links'))
-                        <div class="mt-8 pt-6 border-t border-slate-700/30">
-                            {{ $users->links() }}
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
                         </div>
-                    @endif
-                </div>
+
+                        <!-- Pagination -->
+                        @if(method_exists($users, 'links'))
+                            <div class="mt-8 pt-6 border-t border-white">
+                                {{ $users->links() }}
+                            </div>
+                        @endif
+                    </div>
+                @endif
             </div>
         </div>
     </div>
